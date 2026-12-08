@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Community Poster Session</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
+  </script>
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#picker-heading">Skip to poster list</a>
+
+  <header class="site-header">
+    <div>
+      <h1>Community Poster Session</h1>
+      <p class="intro">Choose a poster from the list, or click one in the gallery, to open it in a large view you can zoom.</p>
+    </div>
+    <fieldset class="settings">
+      <legend>Display</legend>
+      <label><input type="checkbox" id="opt-large"> Extra-large text</label>
+      <label><input type="checkbox" id="opt-contrast"> High contrast</label>
+      <label><input type="checkbox" id="opt-motion"> Reduce motion</label>
+    </fieldset>
+  </header>
+
+  <main class="layout">
+    <nav class="picker" aria-labelledby="picker-heading">
+      <h2 id="picker-heading" tabindex="-1">Posters</h2>
+      <ol id="poster-list" class="poster-list"></ol>
+    </nav>
+
+    <section class="stage-wrap" aria-labelledby="gallery-heading">
+      <div class="stage-bar">
+        <h2 id="gallery-heading">Gallery</h2>
+        <button id="overview-btn" type="button">Show all posters</button>
+      </div>
+      <div class="stage">
+        <canvas id="scene" role="img"
+          aria-label="3D gallery with the posters standing in a semicircle. Use the poster list to open any poster."></canvas>
+        <p id="no-webgl" class="no-webgl" hidden>
+          The 3D gallery can't run on this device. You can still open every poster from the list.
+        </p>
+      </div>
+      <p id="hover-caption" class="hover-caption" aria-hidden="true">Point at a poster to see its title. Click it to open.</p>
+    </section>
+  </main>
+
+  <p id="live" class="visually-hidden" aria-live="polite"></p>
+
+  <dialog id="poster-dialog" aria-labelledby="d-title">
+    <div class="d-bar">
+      <div class="d-heading">
+        <p id="d-counter" class="d-counter"></p>
+        <h2 id="d-title" tabindex="-1"></h2>
+      </div>
+      <div class="d-tools">
+        <button id="d-prev" type="button">← Previous</button>
+        <button id="d-next" type="button">Next →</button>
+        <span class="zoom-group">
+          <button id="zoom-out" type="button">− Zoom out</button>
+          <output id="zoom-level" aria-label="Zoom level">100%</output>
+          <button id="zoom-in" type="button">+ Zoom in</button>
+          <button id="zoom-fit" type="button">Fit</button>
+        </span>
+        <button id="d-close" type="button" class="close">✕ Close</button>
+      </div>
+    </div>
+    <div class="d-body">
+      <div id="d-viewer" class="viewer" tabindex="0" role="region" aria-label="Poster image. When zoomed in, use the arrow keys to move around.">
+        <img id="d-img" alt="" draggable="false">
+      </div>
+      <aside class="d-info">
+        <p id="d-authors" class="d-authors"></p>
+        <h3>Summary</h3>
+        <div id="tts" class="tts" role="group" aria-label="Read aloud" hidden>
+          <button id="tts-play" type="button" class="tts-play"><span aria-hidden="true">▶</span> Read summary aloud</button>
+          <label class="tts-speed">Speed
+            <select id="tts-rate">
+              <option value="0.75">Slow</option>
+              <option value="1" selected>Normal</option>
+              <option value="1.25">Fast</option>
+            </select>
+          </label>
+        </div>
+        <p id="d-abstract"></p>
+        <p><a id="d-url" hidden target="_blank" rel="noopener">Open the full poster <span class="visually-hidden">(opens in a new tab)</span></a></p>
+        <p><a id="d-pdf" hidden>Download the accessible PDF</a></p>
+        <p class="hint">Keyboard: <kbd>+</kbd> and <kbd>−</kbd> zoom, <kbd>0</kbd> fits the poster, <kbd>Esc</kbd> closes.</p>
+      </aside>
+    </div>
+    <p id="d-live" class="visually-hidden" aria-live="polite"></p>
+  </dialog>
+</body>
+</html>
