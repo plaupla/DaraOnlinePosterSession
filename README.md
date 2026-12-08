@@ -1,6 +1,6 @@
 # Accessible 3D Poster Session (three.js)
 
-Six posters stand in a semicircle in a 3D room. Visitors pick a poster from a large list
+Six posters (one currently hidden due to same context but presented in 2 conferences) stand in a semicircle in a 3D room. Visitors pick a poster from a large list
 (or click it in the 3D view). The camera moves to it and the poster opens full screen, where it can be zoomed.
 
 ## Files
