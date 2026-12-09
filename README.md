@@ -31,13 +31,7 @@ python3 -m http.server 8000
 # then open http://localhost:8000
 ```
 
-## Publish on GitHub Pages
 
-1. Push these files to the root of a GitHub repository.
-2. Go to **Settings → Pages**, choose **Deploy from a branch**, then select `main` and `/ (root)`.
-3. Your site will be at `https://<your-username>.github.io/<repo-name>/`.
-
-three.js loads from the jsDelivr CDN through the import map in `index.html`, so you don't need a build step.
 
 ## Accessibility features
 
